@@ -6,7 +6,7 @@ output_dir: "./output"
 bulk: false
 
 data:
-  dataset_name: "F_delayed_step_3D.pt"
+  dataset_name: "F_rect_3D_new.pt"
   data_dir: "./data/synt"
   batch_size: 1
   num_workers: 0
@@ -25,9 +25,9 @@ domain:
 # MODEL CONFIGURATION
 # ==========================================
 model:
-  model_name: "DEBUG_F_delayed_step_3D_18.11_2"
+  model_name: "DEBUG_mixed_delayed_rect_half_sin"
   type: "standard"
-  node_in_dim: 12
+  node_in_dim: 15
   edge_in_dim: 8     
   latent_dim: 8
   hidden_dim: 8
@@ -40,8 +40,8 @@ model:
 training:
   method: "base"
   device: "cuda"
-  epochs: 100
-  warming_epochs: 10
+  epochs: 30000
+  warming_epochs: 300
   
   causal_annealing:
     enabled: false

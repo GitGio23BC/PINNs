@@ -161,6 +161,7 @@ def train(overrides: dict | None = None, dtype=torch.float32) -> Path:
             "l_pako",
             "causal_w",
             "eps",
+            "profile",
         ],
     )
     metrics = {}
@@ -191,27 +192,40 @@ def train(overrides: dict | None = None, dtype=torch.float32) -> Path:
 
     # Data
     data_dir = Path(cfg["data"]["data_dir"])
-    dataset_path = data_dir / str(cfg["data"]["dataset_name"])
+    profile_names = ("delayed_step","rect","half_sin")
+    train_loaders = {}
 
-    if not dataset_path.exists():
-        dataset = generate_inertial_dataset(cfg, device=device)
-    else:
-        dataset = torch.load(
-            dataset_path,
-            map_location=device,
-            weights_only=False,
+    for profile in profile_names:
+        dataset_path = data_dir / f"F_{profile}_3D.pt"
+        if not dataset_path.exists():
+            raise FileNotFoundError(f"Dataset file '{dataset_path}' not found.")
+        else:
+            dataset = torch.load(
+                dataset_path,
+                map_location=device,
+                weights_only=False,
+            )
+        data_loader = MGNData(
+            dataset=dataset,
+            mesh=mesh,
+            device=device,
+            dtype=dtype,
         )
+        train_loaders[profile] = data_loader
 
-    data_loader = MGNData(
-        dataset=dataset,
-        mesh=mesh,
-        device=device,
-        dtype=dtype,
-    )
+    reference_loader = train_loaders[profile_names[0]]
 
     # Time mesh
-    time_steps = len(dataset["time"])
-    dt = data_loader.dt
+    time_steps = reference_loader.num_steps
+    dt = reference_loader.dt
+
+    for profile, loader in train_loaders.items():
+        if loader.num_steps != time_steps or not torch.allclose(
+            loader.time, reference_loader.time
+        ):
+            raise ValueError(f"{profile} has a different time grid")
+        if not torch.allclose(loader.dataset["nodes"], mesh.nodes):
+            raise ValueError(f"{profile} has a different mesh")
 
     # Model
     model_cfg = cfg["model"]
@@ -319,6 +333,9 @@ def train(overrides: dict | None = None, dtype=torch.float32) -> Path:
     logger.info("Start Hybrid MSG training...")
 
     for epoch in tqdm(range(1, epochs + 1), desc="Epochs"):
+        profile = profile_names[(epoch - 1) % len(profile_names)]
+        data_loader = train_loaders[profile]
+
         # Causal annealing
         if not causal_annealing_enabled:
             eps = 0.0
@@ -354,13 +371,13 @@ def train(overrides: dict | None = None, dtype=torch.float32) -> Path:
             batch = data_loader.get_batch(t_step)
             trac_feat = torch.zeros((mesh.n_nodes, 3), device=device, dtype=dtype)
             trac_feat[mesh.get_boundary_nodes("right")] = batch.trac_ext / trac_scale
-            velocity_feat = velocity_prev
 
             graph = create_graph(
                 mesh=mesh,
                 world_pos=world_pos,
                 node_type=node_type,
-                velocity=velocity_feat,
+                velocity=velocity_prev,
+                acceleration=acceleration_prev,
                 boundary_traction=trac_feat,
                 device=device,
                 dtype=dtype,
@@ -421,8 +438,8 @@ def train(overrides: dict | None = None, dtype=torch.float32) -> Path:
             l_prev_physics += l_physics.detach().to(dtype=dtype).div(t_step + 1)
             u_prev2 = u_prev.detach().clone()
             u_prev = u.detach().clone()
-            velocity_prev = u_t.detach()
-            acceleration_prev = u_tt.detach()
+            velocity_prev = u_t.detach().clone()
+            acceleration_prev = u_tt.detach().clone()
             world_pos = (mesh.nodes + u_prev).detach()
 
             epoch_metrics.append({"causal_w": causal_w, **metrics})
@@ -454,6 +471,7 @@ def train(overrides: dict | None = None, dtype=torch.float32) -> Path:
                 "step": t_step,
                 "causal_w": logged_metrics[0, t_step].item(),
                 "eps": eps,
+                "profile": profile,
                 **{
                     name: logged_metrics[index, t_step].item()
                     for index, name in enumerate(metric_names[1:], start=1)

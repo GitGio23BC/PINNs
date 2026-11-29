@@ -87,6 +87,9 @@ def test(model_path: Path | None = None):
         for key, value in dataset.items()
     }
 
+    print("Dataset:", dataset_path)
+    print("trac_ext shape:", dataset["trac_ext"].shape)
+
     data_loader = MGNData(
         dataset=dataset,
         mesh=mesh,
@@ -134,7 +137,6 @@ def test(model_path: Path | None = None):
 
     # Rollout Initialisation (3D = 3 components)
     u_prev = torch.zeros(size=(mesh.n_nodes, 3), dtype=dtype, device=device)
-    u_prev2 = torch.zeros_like(input=u_prev)
     velocity_prev = torch.zeros_like(input=u_prev)
     acceleration_prev = torch.zeros_like(input=u_prev)
     world_pos = mesh.nodes.clone()
@@ -163,6 +165,7 @@ def test(model_path: Path | None = None):
             world_pos=world_pos,
             node_type=node_type,
             velocity=velocity_prev,
+            acceleration=acceleration_prev,
             boundary_traction=trac_feat,
             device=device,
             dtype=dtype,
@@ -236,9 +239,8 @@ def test(model_path: Path | None = None):
         all_pako_res.append(R_pako.reshape(-1)[mesh.free_dofs].detach().cpu())
 
         # Update Variables
-        u_prev2 = u_prev.detach().clone()
         u_prev = u.detach().clone()
-        velocity_prev = u_t.detach()
+        velocity_prev = u_t.detach().clone()
         acceleration_prev = u_tt.detach().clone()
         world_pos = (mesh.nodes + u_prev).detach()
 

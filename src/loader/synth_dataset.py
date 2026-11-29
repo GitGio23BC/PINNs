@@ -77,6 +77,12 @@ def compute_external_force(
             torch.tensor([sigma_max, 0, 0], dtype=dtype, device=device)
             * (tau >= delay)
         ).to(dtype=dtype, device=device)
+    elif trac_type == "rect":
+        active = (tau >= T / 4) & (tau < 3 * T / 4)
+        traction = (
+            torch.tensor([sigma_max, 0, 0], dtype=dtype, device=device)
+            * active
+        )
     else:
         traction = torch.tensor([0, 0, 0], dtype=dtype, device=device)
 
