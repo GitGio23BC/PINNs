@@ -161,7 +161,6 @@ def train(overrides: dict | None = None, dtype=torch.float32) -> Path:
             "l_pako",
             "causal_w",
             "eps",
-            "profile",
         ],
     )
     metrics = {}
@@ -192,40 +191,27 @@ def train(overrides: dict | None = None, dtype=torch.float32) -> Path:
 
     # Data
     data_dir = Path(cfg["data"]["data_dir"])
-    profile_names = ("delayed_step","rect","half_sin")
-    train_loaders = {}
+    dataset_path = data_dir / cfg["data"]["dataset_name"]
 
-    for profile in profile_names:
-        dataset_path = data_dir / f"F_{profile}_3D.pt"
-        if not dataset_path.exists():
-            raise FileNotFoundError(f"Dataset file '{dataset_path}' not found.")
-        else:
-            dataset = torch.load(
-                dataset_path,
-                map_location=device,
-                weights_only=False,
-            )
-        data_loader = MGNData(
-            dataset=dataset,
-            mesh=mesh,
-            device=device,
-            dtype=dtype,
+    if not dataset_path.exists():
+        dataset = generate_inertial_dataset(cfg, device=device)
+    else:
+        dataset = torch.load(
+            dataset_path,
+            map_location=device,
+            weights_only=False,
         )
-        train_loaders[profile] = data_loader
 
-    reference_loader = train_loaders[profile_names[0]]
+    data_loader = MGNData(
+        dataset=dataset, 
+        mesh=mesh,
+        device=device,
+        dtype=dtype,
+    )
 
     # Time mesh
-    time_steps = reference_loader.num_steps
-    dt = reference_loader.dt
-
-    for profile, loader in train_loaders.items():
-        if loader.num_steps != time_steps or not torch.allclose(
-            loader.time, reference_loader.time
-        ):
-            raise ValueError(f"{profile} has a different time grid")
-        if not torch.allclose(loader.dataset["nodes"], mesh.nodes):
-            raise ValueError(f"{profile} has a different mesh")
+    time_steps = len(dataset["time"])
+    dt = data_loader.dt
 
     # Model
     model_cfg = cfg["model"]
@@ -333,8 +319,6 @@ def train(overrides: dict | None = None, dtype=torch.float32) -> Path:
     logger.info("Start Hybrid MSG training...")
 
     for epoch in tqdm(range(1, epochs + 1), desc="Epochs"):
-        profile = profile_names[(epoch - 1) % len(profile_names)]
-        data_loader = train_loaders[profile]
 
         # Causal annealing
         if not causal_annealing_enabled:
@@ -471,7 +455,6 @@ def train(overrides: dict | None = None, dtype=torch.float32) -> Path:
                 "step": t_step,
                 "causal_w": logged_metrics[0, t_step].item(),
                 "eps": eps,
-                "profile": profile,
                 **{
                     name: logged_metrics[index, t_step].item()
                     for index, name in enumerate(metric_names[1:], start=1)

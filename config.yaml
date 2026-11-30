@@ -40,8 +40,8 @@ model:
 training:
   method: "base"
   device: "cuda"
-  epochs: 30000
-  warming_epochs: 300
+  epochs: 10000
+  warming_epochs: 100
   
   causal_annealing:
     enabled: false
