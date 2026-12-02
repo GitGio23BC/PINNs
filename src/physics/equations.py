@@ -6,20 +6,10 @@ class Kinematics:
         self.grad_u = grad_u
         dim = grad_u.shape[-1]
         self.I = torch.eye(dim, device=grad_u.device, dtype=grad_u.dtype).unsqueeze(0)
-        self.F_base = self.I + self.grad_u
-
-        self.E = 0.5 * (self.F_base.mT @ self.F_base - self.I)
-        self.C = 2.0 * self.E + self.I
-        self.J = torch.linalg.det(self.F_base)
-        self.F = self.F_base
-
-    #def compute_P(self: torch.Tensor) -> torch.Tensor:
-    #    return torch.autograd.grad(
-    #        outputs=self.psi.sum(),  # type: ignore
-    #        inputs=self.kin.F,
-    #        create_graph=True,
-    #        retain_graph=True,
-    #    )[0]
+        self.F = self.I + self.grad_u
+        self.C = self.F.mT @ self.F
+        self.E = 0.5 * (self.C - self.I)
+        self.J: torch.Tensor = torch.linalg.det(self.F)
 
     def compute_tau(self, S: torch.Tensor) -> torch.Tensor:
         return self.F @ S @ self.F.mT
@@ -38,19 +28,20 @@ class Ogden:
         lam: float,
         kin: Kinematics,
     ):
-        self.mus = mus  # Hidden layer
-        self.alphas = alphas  # Hidden layer
-        self.beta = beta  # Hidden layer
-        self.lam = lam  # Hidden layer
+        self.mus = mus
+        self.alphas = alphas
+        self.beta = beta
+        self.lam = lam
         self.kin = kin
         self.psi = None
 
     def get_g(self) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        J = self.kin.J.clamp_min(1e-4)
         g = self.beta ** (-2.0) * (
-            self.beta * torch.log(self.kin.J) + self.kin.J ** (-self.beta) - 1.0
+            self.beta * torch.log(J) + J ** (-self.beta) - 1.0
         )
-        Jg_J = -(self.kin.J ** (-self.beta) - 1.0) / self.beta
-        Jg_JJ = self.kin.J ** (-self.beta - 1.0)
+        Jg_J = -(J ** (-self.beta) - 1.0) / self.beta
+        Jg_JJ = J ** (-self.beta - 1.0)
 
         return g, Jg_J, Jg_JJ
 
@@ -59,7 +50,7 @@ class Ogden:
         trace_C = C.diagonal(dim1=-2, dim2=-1).sum(dim=-1)
         trace_C_squared = (C @ C).diagonal(dim1=-2, dim2=-1).sum(dim=-1)
         invariant_2 = 0.5 * (trace_C.square() - trace_C_squared)
-        invariant_3 = torch.linalg.det(C)
+        invariant_3 = self.kin.J.square()
 
         p = invariant_2 - trace_C.square() / 3.0
         q = -2.0 * trace_C.pow(3) / 27.0 + trace_C * invariant_2 / 3.0 - invariant_3
@@ -105,12 +96,13 @@ class Ogden:
         return torch.sqrt(eigenvalues.clamp_min(eps))
 
     def get_psi(self) -> torch.Tensor:
+        J = self.kin.J.clamp_min(1e-4)
         lam_princ = self.get_principal_stretches()
 
         lam_pow = lam_princ.unsqueeze(-1) ** self.alphas
         phi = (torch.sum(lam_pow, dim=-2) - 3.0) / self.alphas
         psi_deviatronic = torch.sum(
-            self.mus * (phi - torch.log(self.kin.J).unsqueeze(-1)), dim=-1
+            self.mus * (phi - torch.log(J).unsqueeze(-1)), dim=-1
         )
         psi_volumetric = self.lam * self.get_g()[0]
 
@@ -118,27 +110,22 @@ class Ogden:
 
         return self.psi
 
-    def get_S(
-        self,
-    ) -> torch.Tensor:
+    def get_P(self) -> torch.Tensor:
         if self.psi is None:
             self.get_psi()
 
-        S = torch.autograd.grad(
-            outputs=self.psi.sum(),  # type: ignore
-            inputs=self.kin.E,
-            create_graph=True,
-            retain_graph=True,
-        )[0]
-        return S
-
-    def get_P(self) -> torch.Tensor:
-        return torch.autograd.grad(
+        P = torch.autograd.grad(
             outputs=self.psi.sum(),  # type: ignore
             inputs=self.kin.F,
             create_graph=True,
             retain_graph=True,
         )[0]
+        return P
+
+    def get_S(self) -> torch.Tensor:
+        P = self.get_P()
+        S = torch.linalg.solve(self.kin.F, P)
+        return S
 
     def hills_constitutive_inequality(
         self,
@@ -147,5 +134,5 @@ class Ogden:
         return (
             torch.all(self.mus * self.alphas > 0),
             torch.tensor(self.beta > 0, device=self.mus.device),
-            torch.all(self.kin.J * Jg_JJ > 0),
+            torch.all(Jg_JJ > 0),
         )

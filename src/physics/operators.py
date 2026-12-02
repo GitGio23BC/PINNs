@@ -3,6 +3,20 @@ import torch
 from src.geometry.mesh import Mesh
 
 
+def rayleigh_coefficients(
+    zeta: float,
+    frequencies_hz: list[float] | tuple[float, float],
+) -> tuple[float, float]:
+
+    omega_min, omega_max = sorted(
+        2.0 * torch.pi * frequency for frequency in frequencies_hz
+    )
+    omega_sum = omega_min + omega_max
+    alpha_mass = 2.0 * zeta * omega_min * omega_max / omega_sum
+    beta_stiffness = 2.0 * zeta / omega_sum
+    return alpha_mass, beta_stiffness
+
+
 def compute_nodal_masses(mesh: Mesh, rho: torch.Tensor) -> torch.Tensor:
     nodal_masses = torch.zeros(
         mesh.n_nodes,
@@ -52,9 +66,11 @@ def pako_residual(
     alpha_rayleigh: float = 0.0,
     beta_rayleigh: float = 0.0,
     F_ext: torch.Tensor | None = None,
+    M_a : torch.Tensor | None = None,
 ) -> torch.Tensor:
+    if M_a is None:
+        M_a = compute_nodal_masses(mesh, rho)
     F_int = compute_internal_nodal_forces(P, mesh, dN_dX)
-    M_a = compute_nodal_masses(mesh, rho)
 
     F_body = M_a * b.unsqueeze(0)
     F_inertia = M_a * u_tt

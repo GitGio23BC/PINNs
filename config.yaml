@@ -1,81 +1,106 @@
-# ==========================================
-# EXPERIMENT & DATA
-# ==========================================
 seed: 42
-output_dir: "./output"
+output_dir: ./output
 bulk: false
 
+#####################
+#       Data        #
+#####################
+
 data:
-  dataset_name: "F_delayed_step_3D.pt"
-  data_dir: "./data/synt"
+  dataset_name: F_sin_tiny_3D.pt
+  data_dir: ./data/synt
+  traction_type: sin
   batch_size: 1
   num_workers: 0
+
+#####################
+#      Domain       #
+#####################
 
 domain:
   x_range: [0.0, 1.0]
   y_range: [0.0, 1.0]
   z_range: [0.0, 1.0]
   t_range: [0.0, 1.0]
-  nx: 5
-  ny: 5
-  nz: 5
+  nx: 3
+  ny: 3
+  nz: 3
   n_steps: 50
 
-# ==========================================
-# MODEL CONFIGURATION
-# ==========================================
-model:
-  model_name: "DEBUG_F_delayed_step_3D_18.11_2"
-  type: "standard"
-  node_in_dim: 12
-  edge_in_dim: 8     
-  latent_dim: 8
-  hidden_dim: 8
-  num_layers: 4
-  output_dim: 3      
+#####################
+#       Model       #
+#####################
 
-# ==========================================
-# TRAINING CONFIGURATION
-# ==========================================
+model:
+  model_name: VALIDATED_F
+  type: standard
+  node_in_dim: 15
+  edge_in_dim: 8
+  latent_dim: 128
+  hidden_dim: 128
+  num_layers: 12
+  hidden_mlp_layers: 2
+  output_dim: 3
+
+#####################
+#     Training      #
+#####################
+
 training:
-  method: "base"
-  device: "cuda"
-  epochs: 100
+  method: base
+  device: cpu
+  epochs: 200
   warming_epochs: 10
-  
+  checkpoint_every: 10
   causal_annealing:
     enabled: false
     eps_init: 1e-4
     eps_final: 1e-3
-
-  loss_weights:
+  loss_enable:
     lambda_data: 1.0
     lambda_dirichlet: 1.0
     lambda_neumann: 1.0
-    lambda_pako: 0.1
+    lambda_pako: 1.0
+    curriculum:
+    enabled: false
+    schedule_file: curriculum_schedule.yaml
 
-# ==========================================
-# OPTIMIZER
-# ==========================================
+
+#####################
+#     Optimizer     #
+#####################
+
 optimizer:
-  name: "adam"
+  name: adam
   lr: 0.001
   weight_decay: 0.0
 
-# ==========================================
-# GLOBAL PHYSICS CONSTANTS
-# ==========================================
+#####################
+#      Physiscs     #
+#####################
+
 physics:
-  equation: "ogden_compressible"
-  tissue: "default"
+  equation: ogden_compressible
+  tissue: default
   alphas:
-    default: [1.3, 5.0, -2.0]
+    default:
+    - 1.3
+    - 5.0
+    - -2.0
   mus:
-    default: [6.3e5, 1.2e3, -1.0e4]
+    default:
+    - 6.3e5
+    - 1.2e3
+    - -1.0e4
   lam: 6.0e5
   beta: 2.0
   rho_0: 1000.0
-  body_force: [0.0, 0.0, 0.0]
+  body_force:
+  - 0.0
+  - 0.0
+  - 0.0
   sigma_max: 1.5e5
   zeta: 0.9
-  f: [0.01, 1]
+  f:
+  - 0.01
+  - 1

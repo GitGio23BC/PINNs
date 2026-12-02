@@ -12,6 +12,7 @@ class Encoder(nn.Module):
         edge_in_dim: int,
         latent_dim: int,
         hidden_dim: int,
+        hidden_mlp_layers: int,
         activation: type[nn.Module] = nn.SiLU,
     ) -> None:
         super().__init__()
@@ -19,7 +20,7 @@ class Encoder(nn.Module):
         self.node_encoder = MLP(
             in_dim=node_in_dim,
             hidden_dim=hidden_dim,
-            hidden_layers=2,
+            hidden_layers=hidden_mlp_layers,
             out_dim=latent_dim,
             use_layer_norm=True,
             activation=activation,
@@ -48,6 +49,7 @@ class MessagePassingBlock(nn.Module):
         self,
         latent_dim: int,
         hidden_dim: int,
+        hidden_mlp_layers: int,
         activation: type[nn.Module],
     ) -> None:
         super().__init__()
@@ -55,7 +57,7 @@ class MessagePassingBlock(nn.Module):
         self.edge_mlp = MLP(
             in_dim=3 * latent_dim,
             hidden_dim=hidden_dim,
-            hidden_layers=2,
+            hidden_layers=hidden_mlp_layers,
             out_dim=latent_dim,
             use_layer_norm=True,
             activation=activation,
@@ -63,7 +65,7 @@ class MessagePassingBlock(nn.Module):
         self.node_mlp = MLP(
             in_dim=2 * latent_dim,
             hidden_dim=hidden_dim,
-            hidden_layers=2,
+            hidden_layers=hidden_mlp_layers,
             out_dim=latent_dim,
             use_layer_norm=True,
             activation=activation,
@@ -102,6 +104,7 @@ class Processor(nn.Module):
         latent_dim: int,
         hidden_dim: int,
         num_layers: int,
+        hidden_mlp_layers: int,
         activation: type[nn.Module],
     ) -> None:
         super().__init__()
@@ -111,6 +114,7 @@ class Processor(nn.Module):
                 MessagePassingBlock(
                     latent_dim=latent_dim,
                     hidden_dim=hidden_dim,
+                    hidden_mlp_layers=hidden_mlp_layers,
                     activation=activation,
                 )
                 for _ in range(num_layers)
@@ -139,6 +143,7 @@ class Decoder(nn.Module):
         latent_dim: int,
         output_dim: int,
         hidden_dim: int,
+        hidden_mlp_layers: int,
         activation: type[nn.Module] = nn.SiLU,
     ) -> None:
         super().__init__()
@@ -146,7 +151,7 @@ class Decoder(nn.Module):
         self.mlp = MLP(
             in_dim=latent_dim,
             hidden_dim=hidden_dim,
-            hidden_layers=2,
+            hidden_layers=hidden_mlp_layers,
             out_dim=output_dim,
             use_layer_norm=False,
             activation=activation,
@@ -159,12 +164,13 @@ class Decoder(nn.Module):
 class MeshGraphNet(nn.Module):
     def __init__(
         self,
-        node_in_dim: int = 4,
-        edge_in_dim: int = 6,
+        node_in_dim: int = 6,
+        edge_in_dim: int = 8,
         latent_dim: int = 128,
         hidden_dim: int = 128,
+        hidden_mlp_layers: int = 2,
         num_layers: int = 15,
-        output_dim: int = 2,
+        output_dim: int = 3,
         activation: type[nn.Module] = nn.SiLU,
     ) -> None:
         super().__init__()
@@ -173,25 +179,28 @@ class MeshGraphNet(nn.Module):
             edge_in_dim=edge_in_dim,
             latent_dim=latent_dim,
             hidden_dim=hidden_dim,
+            hidden_mlp_layers=hidden_mlp_layers,
             activation=activation,
         )
         self.processor = Processor(
             latent_dim=latent_dim,
             hidden_dim=hidden_dim,
             num_layers=num_layers,
+            hidden_mlp_layers=hidden_mlp_layers,
             activation=activation,
         )
         self.decoder = Decoder(
             latent_dim=latent_dim,
             output_dim=output_dim,
             hidden_dim=hidden_dim,
+            hidden_mlp_layers=hidden_mlp_layers,
             activation=activation,
         )
 
-        self.mus = nn.Parameter(torch.rand(3), requires_grad=True)
-        self.alfas = nn.Parameter(torch.rand(3), requires_grad=True)
-        self.beta = nn.Parameter(torch.rand(1), requires_grad=True)
-        self.lam = nn.Parameter(torch.rand(1), requires_grad=True)
+        # self.mus = nn.Parameter(torch.rand(3), requires_grad=True)
+        # self.alphas = nn.Parameter(torch.rand(3), requires_grad=True)
+        # self.beta = nn.Parameter(torch.rand(1), requires_grad=True)
+        # self.lam = nn.Parameter(torch.rand(1), requires_grad=True)
 
     def forward(
         self,

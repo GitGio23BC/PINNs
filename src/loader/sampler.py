@@ -6,11 +6,25 @@ from ..geometry import Mesh
 
 
 @dataclass
+class MeshPhysics:
+    dN_dX: torch.Tensor
+    M_a: torch.Tensor
+    right_nodes: torch.Tensor
+    right_elements: torch.Tensor
+    right_areas: torch.Tensor
+    n_right: torch.Tensor
+    area_weights:torch.Tensor
+    num_right_faces: int
+
+
+@dataclass
 class LossScales:
     u_scale: torch.Tensor | float
     trac_scale: torch.Tensor | float
     force_scale: torch.Tensor | float
     psi_scale: torch.Tensor | float
+    velocity_scale: torch.Tensor | float = 1.0
+    acceleration_scale: torch.Tensor | float = 1.0
 
 
 @dataclass
@@ -62,20 +76,23 @@ class MGNData:
 
         trac_ext = self.dataset["trac_ext"]
 
-        right_nodes = mesh.get_boundary_nodes("right")
-        right_nodal_areas = mesh.get_boundary_nodal_areas("right")[right_nodes]
+        self.right_nodes = mesh.get_boundary(self.mesh.boundary_nodes, "right")
+        self.right_nodal_areas = mesh.get_boundary_nodal_areas("right")[
+            self.right_nodes
+        ]
 
         F_ext = torch.zeros(
             (trac_ext.shape[0], mesh.n_nodes, 3),
             dtype=dtype,
             device=device,
         )
-        F_ext[:, right_nodes, :] = (
-            trac_ext[:, None, :] * right_nodal_areas[None, :, None]
+        F_ext[:, self.right_nodes, :] = (
+            trac_ext[:, None, :] * self.right_nodal_areas[None, :, None]
         )
         self.dataset["F_ext"] = F_ext
 
-    def get_trajectory(self):
+    def get_trajectory(self) -> MGNBatch:
+
         return MGNBatch(
             t=self.time.detach(),
             dt=self.dt,
@@ -98,4 +115,36 @@ class MGNData:
             u_fixed_exact=self.dataset["u_fixed"][step].detach(),
             trac_ext=self.dataset["trac_ext"][step].detach(),
             F_ext=self.dataset["F_ext"][step].detach(),
+        )
+
+    def get_scales(self) -> LossScales:
+        u_traj = self.dataset["u"]
+
+        u_scale = u_traj.square().mean().sqrt().clamp_min(1e-8).detach()
+        psi_scale = self.dataset["psi"].square().mean().sqrt().clamp_min(1e-8).detach()
+        trac_scale = self.dataset["trac_ext"].abs().max().clamp_min(1e-8).detach()
+
+        velocity_scale = (
+            self.dataset["u_t"].square().mean().sqrt().clamp_min(1e-8).detach()
+        )
+        acceleration_scale = (
+            self.dataset["u_tt"].square().mean().sqrt().clamp_min(1e-8).detach()
+        )
+
+        force_scale = (
+            (trac_scale * self.right_nodal_areas)
+            .square()
+            .mean()
+            .sqrt()
+            .clamp_min(1e-8)
+            .detach()
+        )
+
+        return LossScales(
+            u_scale=u_scale,
+            psi_scale=psi_scale,
+            trac_scale=trac_scale,
+            force_scale=force_scale,
+            velocity_scale=velocity_scale,
+            acceleration_scale=acceleration_scale,
         )

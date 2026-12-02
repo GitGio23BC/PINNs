@@ -1,0 +1,795 @@
+SOCIETY PROCEEDINGS 
+THE 
+ROYAL OF SOCIETY PROCEEDINGS 
+THE 
+ROYAL OF Downloaded from rspa.royalsocietypublishing.org 
+PROCEEDINGS THE ROYALAl 
+OF SOCIETY 
+Large Deformation Isotropic Elasticity: On the 
+Correlation of Theory and Experiment for 
+Compressible Rubberlike Solids 
+R. W. Ogden 
+Proc. R. Soc. Lond. A 1972 328, 567-583 
+doi: 10.1098/rspa.1972.0096 
+Article cited in: References http:/irspa.royalsocietypublishing.org/content/328/1575/56 
+T#related-urls 
+i i i Receive free email alerts when new articles cite this article - sign up 
+Email alertlng service in the box at the top right-hand corner of the article or click here 
+To subscribe to Proc. R. Soc. Lond. A go to: 
+http://rspa.royalsocietypublishing.org/subscriptions 
+This journal is © 1972 The Royal Society
+MATHEMATICAL, SCIENCES 
+< SOCIETY PROCEEDINGS 
+THE 
+ROYA OF MATHEMATICAL, 
+SCIENCES 
+< SOCIETY OF Downloaded from rspa.royalsocietypublishing.org 
+Proc. R. Soc. Lond. A. 328, 567-583 (1972) 
+Printed in Great Britain 
+Large deformation isotropic elasticity: on the correlation of 
+theory and experiment for compressible rubberlike solids 
+By R. W. OGpENx 
+School of Mathematics and Physics, 
+University of Bast Anglia, Norwich, NOR 88C 
+(Communicated by R. Hill, F.R.S. — Received 17 January 1972) 
+A mothod of approach to the correlation of theory and experiment for incompressible 
+isotropic elastic solids under finite strain was developed in a previous paper (Ogden 1972). Hore, the results of that work are extended to incorporate the offects of compressibility 
+(under isothermal conditions). The strain-energy fanction constructed for incompressiblo 
+materials is augmented by a function of the density ratio with the result that experimental 
+data on the compressibility of rubberlike materials are adequately accounted for. At the same 
+timo the good fit of the strain-energy function arising in the incompressibility theory to the data in simplo tension, pure shear and equibiaxial tension is maintained in the compressiblo 
+theory without any chango in the values of the material constants. 
+A full discussion of inequalities which may reasonably be imposed upon the material paramoters occurring in the compressible theory is included. 
+1. INTRODUCTION 
+In a recent paper (1972, henceforth referred to as (I)) Ogden has developed a novel 
+approach to the correlation between theory and experiment for the isothermal 
+mechanical behaviour of incompressible isotropic elastic solids. In (I) the finite 
+deformation characteristics of rubberlike solids are considered in relation to the 
+theory. These materials are effectively incompressible in most situations and may 
+also be regarded as isotropic relative to an undistorted stress-free ground state 
+(which we assume to exist). The basis of the theory lies in the expansion of the strain- 
+energy function W (per unit volume in the ground state) as a symmetric function of 
+the three principal components of stretch a,, aa and ag subject to the incompressibility 
+constraint a;a,a; = 1. This differs from the customary approach in which W is 
+expanded as a function of a particular pair of independent stretch invariants. In 
+the development of the present method the use of analytical techniques associated 
+with the principal axes of stress and strain is essential. These techniques, a study of 
+which was initiated by Hill (1970a, b), have proved to be very useful in problems 
+where the deformations are not as simple as those considered in. (I), and more can 
+be learned than by the conventional approach (see Ogden & Chadwick 1972; 
+Ogden, Chadwick & Haddon 1972; Chadwick & Haddon 1972). 
+For incompressible materials W (a,, da, @3) can be expanded on any closed interval 
+in terms of linear combinations of expressions of the form 
+aa$ +aî) +ag(@h +a) +ag(af +af) — 6, ) [ 567 ] PROCEEDINGS 
+THE 
+ROYA 
+The Royal Society is collaborating with JSTOR to digitize, preserve, and extend access to 
+Proceedings of the Royal Society of London. Series A, Mathematical and Physical Sciences. I 3 ‘Www.jstor.org 
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+568 R. W. Ogden 
+where a and f are real numbers. These are symmetric with respect to interchange of 
+any pair of a,, a, and ag. In a formal expansion a and # would normally be integers, 
+but this is not an essential requirement. In (I) the expression (1) is simplified by 
+setting @ = 0 and the possibility of a taking non-integral (real) values is allowed; 
+a very good correlation between theory and experiment is then obtained by use of 
+a strain-energy function consisting of a linear combination of terms like 
+$a) = (aî +a5 +a5 — 3)/a. (2) 
+It may be written W = i (e, @ 
+‘where summation over a number (for the moment unspecified) of terms is implied 
+by the repetition of the suffix n. For the particular rubber considered in (I) three 
+{0ty /n) pairs are required and the values of the a,, obtained are 1.3, 5.0 and —2.0. 
+The corresponding values of the /, are 6.3, 0.012 and —0.1kgfem=2 (105Pa) re- 
+spectively.t The use of this explicit form of strain-energy function has led to 
+numerical predictions of the behaviour or rubberlike solids in various situations, 
+some of which have not yet been fully explored experimentally (sce Ogden & 
+Chadwick 1972; Ogden ef al. 1972). It should be remarked that the invariants I 
+and I, which are normally used in the polynomial expansion for W are given by 
+I = 2¢(2)+ 3 and I, = — 2¢(— 2) + 3, for incompressible materials. 
+For many purposes the model of incompressibility leads to an adequate theo- 
+retical representation of the mechanical response of rubberlike materials. However, 
+all real materials are compressible in some degree and they also admit longitudinal 
+waves with a finite speed of propagation. Moreover, the idea of incompressibility 
+has not been incorporated successfully into any adequate thermodynamic theory 
+of rubber elasticity. It is therefore thought desirable to extend the results obtained 
+in (I) to allow for volume changes. We do this in the present paper, following the 
+approach initiated in (I). 
+It is appropriate to make brief mention here of the experimental work relating 
+to the compressibility of rubberlike materials which is relevant to the present 
+investigation. Bridgman (1944) measured the isothermal volume changes in 14 dif- 
+ferent rubbers subject to pressures of up to 25000 kgf cm=2 (2.5 GPa) and obtained 
+reductions in volume of as much as 20 %. Similar experiments had been carried out 
+previously by Adams & Gibson (1930) at pressures of up to 12000 kgf em~2 (1.2 GPa). 
+Subsequently, Weir (1953) performed experiments over a range of pressures equiv- 
+alent to that used by Adams & Gibson, but for a series of temperatures ranging from 
+10 to 81.5 °C. Other authors (e.g. Scott 1935; Copeland 1948; Wood & Martin 1964) 
+have considered the effect of thermal expansivity also. However, we are not con- 
+cerned with thermal effects in this paper. 
+Gee (1946) predicted theoretically that in simple tension the volume would 
+increase slightly at small extensions (i.e. up to about 100 % extension) and that 
+at higher extensions (above about 400 %) would decrease, this latter effect being 
+1 1kgf & 9.81N; 1kgfem=2 x 9.81 x 104 Pa.
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES 
+< SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+Isotropic elasticity of rubberlike solids 569 
+due to crystallization. The first of these predictions was confirmed by the careful 
+experiments of Gee, Stern & Treloar (1950) and Hewitt & Anthony (1958). The 
+second prediction had previously been shown to be true by Holt & McPherson 
+(1936) who demonstrated that after about 400 % extension the volume decreases, 
+in fact by as much as 2% at 700 % extension. Their experiments, however, were 
+not accurate enough to show the initial expansion effect because this is of the same 
+order as their experimental error. Some data of the above-mentioned experimenters 
+will be considered in §3. 
+In §2 we generalize the strain-energy function (3) to allow for volume change 
+effects; these are accounted for by the addition of a function, F(a,a,a;), of a;a,a, 
+to the form (3). Some particular deformations are then considered and the predictions 
+of the compressible and incompressible theories in corresponding situations are 
+compared. In particular, it is noted that the admission of compressibility has no 
+significant effect on the force-stretch curves in simple tension, pure shear and 
+equibiaxial tension obtained in (I) for the incompressible theory provided the 
+constants a, snd s, are unchanged in value. The present theory is specialized to 
+the case of infinitesimal deformations and related to the classical theory by defining, 
+in an appropriate manner, the material constants occurring in W. 
+A simple form of F is considered in $3 and successfully related to some experi- 
+mental data of Bridgman (1944) and other authors on the compressibility of rubber- 
+like materials. Use is made of the fact that the bulk modulus for rubberlike materials 
+is several orders of magnitude larger than the shear modulus. 
+Finally, in $4 ,we discuss what restrictions might reasonably be imposed on the 
+material constants a, and /, and on the function F. Extending the discussion given 
+in ((I), §6) for incompressible materials, we give sufficient conditions for Hill’s 
+(1968, 1970b) constitutive inequality to be satisfied and then consider some con- 
+sequences of these conditions. In particular, it is shown that they necessitate a 
+volume expansion of the correct order of magnitude in simple tension. 
+2. A STRAIN-ENERGY FUNCTION FOR COMPRESSIBLE 
+RUBBERLIKE MATERIALS 
+In $1 it was pointed out that for incompressible isotropic elastic solids the strain- 
+energy function can be expanded in terms of the expressions (1). Correspondingly 
+the expansion for compressible materials may be put in terms of the invariant 
+auantitios — oiagag+azal) + ag(ahal +aa +aa + a) 6 
+or, equivalently, 
+{az(a8 + a) + ag(@h+ af) + ag(ah + ah)} (ay agas)? — 6, (4) 
+where a, f and y are real numbers. For compressible materials the strain-energy 
+function W has usually been expressed as a function of three independent stretch 
+invariants, most frequently I, = a2+aî+aì, I, = adad+ada}+afaj (or 1,/1,) and
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES 
+< SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+570 R. W. Ogden 
+I, = a}a3a}; but, as observed in (I), the expansion for W as a polynomial in L, I, 
+and I, can lead to unnecessary algebraic complexity. The approach adopted in (I) 
+and continued here is to regard the principal stretches themselves as independent 
+variables and, where necessary, to use techniques for dealing with the associated 
+principal axes of stress and strain. The primary objective, as in (I), is to find a strain- 
+energy function which, while being of a relatively simple form, predicts the actual 
+mechanical behaviour of rubberlike solids as accurately as required. 
+Our starting-point is the set of invariant forms (4). In (I) it was found that, by 
+use of a strain-energy function of the form (3) and with the assumption of incom- 
+pressibility, a good correlation between theory and the experimental data in simple 
+tension, pure shear and equibiaxial tension could be obtained. The term g(a), de- 
+fined by equation (2), is obtainable from (4) with £ = y = 0. In order not to interfere 
+with the good fit of the form (3) to the experimental data in circumstances where 
+volume changes are of a small order (as they are for the deformations considered 
+in (I); see (a) below) we retain in the expansion for the compressible form of W the 
+terms corresponding to f = y = 0 from (4); (note that a,, @, and a, no longer satisfy 
+the identity a,@,a; = 1). In addition, we include terms corresponding to a = î = 0 
+in (4) as a measure of the volume change effects. 
+For compressible materials we therefore write 
+W = #a $a) + Flayayay), (5) 
+where F is a function of the density ratio py/p = a, aa a3 such that F(1) = 0; hence, 
+in the incompressible limit, (5) reduces to (3). The densities p, and p refer to the 
+ground state and current configuration respectively. For analytical purposes the 
+general form (5) is retained, neither the number of the constants «,, and /, nor their 
+values being specified. 
+The strain-energy function (5) is a considerable reduction of the most general 
+expansion in terms of the expressions (4). However, nothing is likely to be gained in 
+the present context by a consideration of forms more general than (5); indeed, such 
+forms would introduce a mathematical complexity greater than our objectives could 
+justify. By way of justification for the adoption of the particular strain-energy 
+function (5), the following remarks are called for. First, it should be noted that the 
+term F(a,asa) does not enter into the calculation of the force-stretch curves for 
+simple tension, pure shear and equibiaxial tension (recall (I), equations (15), (16) 
+and (17)). Experimental evidence indicates that volume changes are of a small order 
+in these stress systems and, therefore, the consequences of (5) will be indistinguish- 
+able from those of (3) in such situations. Furthermore, the small volume changes 
+which do occur are accounted for via the terms /, $(«,) by virtue of the fact that 
+@, aya, differs from unity by a small quantity. The foregoing points are discussed in 
+detail in subsection (a) below. 
+Secondly, the bulk modulus (according to any reasonable definition) of elasticity 
+for rubberlike materials is several orders of magnitude larger than the ground- 
+state shear modulus #; and the contributions to the stress components from the
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+Isotropic elasticity of rubberlike solids 571 
+Un$l(an) terms are of order # (for sensible values of the a;). Thus, it is reasonable 
+to suppose that any additional terms should contribute only a hydrostatic part 
+to the stress since additional non-hydrostatic terms would have significant effects 
+on the simple tension and other equations which already account for the appropriate 
+data satisfactorily. Furthermore, it is likely that ‘large’ volume changes will be 
+achieved only in situations where the stress is one of all-round pressure or tension 
+(or approximately so). On these grounds it appears that there is no need to include 
+in the strain-energy function invariants (4) for which either y =0, a + 0, f +0 
+or a + 0 (or @ + 0). The compressibility is therefore incorporated into the strain- 
+energy function through the function F of the (local) volume ratio a, @, a; (henceforth 
+we denote a,a,ay by J). And F, which involves some constant (A, say) with A > /, 
+contributes a hydrostatic part to the stress. This is the analogue of the ‘arbitrary 
+hydrostatic pressure’ occurring in the incompressible theory and, in the limit 
+ayayag = 1, takes on this role. 
+"The stress-stretch relations resulting from (5) are 
+7= Joy = a,0W da, = pa+ JF'JT) (= 1,2,3), (6) 
+where 7, and o; are respectively the principal components of the Kirchhoff and 
+Cauchy stress tensors, and F” = dF/dJ. This compares with the relation 
+o= ppain—p (1=1,2,3) (M) 
+from the incompressible theory ((I), equation (14)). In equation (7) p is a hydrostatic 
+stress not determined by the deformation. 
+At this point it is instructive to relate the equations (6) to those occurring in the 
+classical linearized theory of isotropic elasticity. We set a; = 1+e;, where e; 
+(i = 1,2,3) are the principal components of infinitesimal strain such that |e;| < 1. 
+Putting e, +e,+¢; = €, we obtain J = 1+e to the first order in small quantities; 
+also, expanding (6), we get 
+i = e+ () +F (O} + F'(1)+ X, (i = 1,2,3), (8) 
+to the same order. It should be understood that, in the first term on the right-hand 
+side of equation (8), summation is implied by the occurrence of the repeated 
+suffix n. 
+We now assume that the unstrained state is stress free and therefore introduce 
+the function f(J), defined by 
+1) =B+ (S mno, 
+with the requirement f’(1) = 0. Then, to the first order, equation (8) takes on the 
+classical form o; = 7; = g, 2,¢;+f"(1)€, the Lamé constants / (the shear modulus 
+in the ground state) and A being given by 2u = /, a, (summed over n) and A = f"(1). 
+Tt is convenient to introduce a new function g(J) defined by f = Ag; then 
+g(1) =g'(1) =0, ¢"(1) = 1. (9)
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+572 R. W. Ogden 
+The strain-energy function (5) may now be expressed 
+W = pufdlea) =In J} +2g, (10) 
+the dependence of g upon J being understood, and equations (6) may be rewritten as 
+Ty = Ua — 1)+ AT (i =1,2,3). (11) 
+It is emphasized that in (11) and henceforth the appearance of the repeated suffix n 
+implies summation over a number of terms unless an explicit statement is made to 
+the contrary. 
+A further correspondence with the classical theory may be asserted by the intro- 
+duction of Poisson’s ratio v, having the value § in the incompressible limit, through 
+the relation A = 2u»/(1 — 2v). This relation between the material constants , A and v 
+is precisely that occurring in the classical theory. By direct analogy with classical 
+theory, Blatz & Ko (1962) and Blatz (1963) defined a finite strain Poisson’s ratio, 
+v* say, as minus the ratio of lateral (logarithmic) strain to longitudinal (logarithmic) 
+strain in simple tension. For the particular rubber and range of strain (up to stretch 
+ratios of about 1.6) they considered, »* can be regarded as a material constant. 
+In general, though, v* is strain dependent. It seems desirable, given a particular 
+constitutive relation, that mechanical characteristics be specified by means of 
+(strain-independent) constants (such as v) which can be determined explicitly for 
+any given rubber. In this paper it is convenient to work in terms of the constant A 
+rather than r. 
+(@) Some physical considerations 
+We have already stated that the bulk modulus is very much larger than the 
+shear modulus for rubberlike solids (in fact, typically by a factor of about 10%). 
+It follows that a ‘large” volume reduction from the ground state can be achieved 
+only by a pressure whose magnitude is much greater than that of the shear modulus. 
+Use is made of this observation in the following physical discussion. 
+Consider a configuration of pure hydrostatic pressure P (> 0) in which the three 
+principal stretches have the common value a and the all-round Kirchhoff stress 
+is 7. Then a = J*, and the pressure-density relation obtained from equation (11) is 
+—JP =1 = p, (T 1) +AJ (12) 
+Provided ¢’ is a well-behaved function (which we assume to be the case) it can be 
+regarded as being of order unity, and the ratio of the terms g, (J3* — 1) and AJg' 
+is then typically of order 4/A. The constant A is a measure of the bulk modulus of 
+elasticity (> /) of the considered rubber. Equation (12) is therefore able to predict 
+values of P of the required order of magnitude. Since g'(1) = 0, it is clear that the 
+term AJg’ must be negative for J < 1. Without loss of generality we may take A > 0; 
+then we require ¢’ < 0 for J < 1. 
+Little has been determined experimentally about situations in which J > 1. One 
+would expect, however, that a correspondingly large all-round tension is required
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES 
+< SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+Isotropic elasticity of rubberlike solids 573 
+to achieve volume expansion from the ground state. Therefore, the derivative of 
+the function g should conform with the restrictions 
+g >0 for J>1,} 
+g <0 for J<1, 
+in addition to the conditions (9). For J < 1 it is also reasonable to suppose that the 
+pressure is a monotonic increasing function of the density; in other words, that g’ 
+is a monotonic increasing function of J for 0 < J < 1. In such circumstances the 
+second derivative g” is positive for these values of J. Can the same restriction be 
+expected for J > 1? It seems likely (though it is not certain) that, so long as the 
+material remains elastic, an increase in all-round tension would always be required 
+to effect a volume increase; we would then have g” > 0 for all J (> 0). Once the 
+“elastic limit’ is reached the possibility of g” being less than zero cannot be ruled 
+out. Further consideration will be given to inequalities involving the functions g’ 
+and g” in $4. 
+In this paper we shall not consider J being greater than unity when (in §3) we 
+relate particular forms of g to experimental data. The only situation in which we 
+consider volume expansion is simple tension where the volume increases by an 
+amount of order 10-* for ‘small’ extensions. If the need arises at any future date 
+the function g can be specialized to allow for other volume expansion effects. 
+Consider now a configuration of simple tension where the principal component 
+7, of Kirchhoff stress in the direction of extension is denoted by 7. The lateral 
+stress components 7, and 7, are zero. The extension ratio is denoted by @ so that 
+ay = a = Jia~}, and the resulting stress-stretch relations are, from equations (11), 
+7 = pp(aen—1)+AJg', (14) 
+0 = pi(Jhna—ton— 1)+ ATy, (15) 
+(compare with the corresponding equations in the incompressible theory; see (I), 
+§3(a)). The resulting force-stretch relation is then, on elimination of the hydro- 
+static part between equations (14) and (15), 
+Tla = pfaent— a-+on Jhen}, (16) 
+The corresponding relation arising in the incompressible theory ((I), equation (15)) is 
+a = pofarnt—a-0+ien), (17) 
+As we noted in $ 1, experiment indicates that J differs from unity by oniy a small 
+amount (~ 10-4) for extensions up to about 400%. Therefore, the force-stretch 
+relation calculated by means of equation (16) will be indistinguishable from that 
+calculated via (17) if the same values of &, and /, are used in the two theories. The 
+same remarks apply when the deformation is one of pure shear or equibiaxial 
+tension. Thus, the introduction of compressibility into the theory does not detract 
+from the correlation with experiment obtained in (I) by use of the incompressible 
+theory. We now show that the simple tension equations ensure that the volume 
+changes must be of the indicated order. (13) 
+36 Vol. 328. A.
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+574 R. W. Ogden 
+We rewrite equation (15) in the form 
+Jg' = Ha(1— a 3J3n)JA, (18) 
+and note that the right-hand side of (18) is typically of order #/A. Now, ¢’ is supposed 
+to be a well-behaved function (in particular, we assume it is differentiable); thus, 
+since g'(1) = 0 and ¢"(1) = 1, equation (18) implies that J differs from unity by 
+a quantity of order #/A in simple tension. This order of volume changes is precisely 
+that recorded in the experimental work of Gee et al. (1950), Hewitt & Anthony 
+(1958) and Allen, Bianchi & Price (1963). The same estimate holds in any configura- 
+tion where one principal component of stress is zero. 
+(b) Bquations for small compressibility 
+For incompressible elastic solids explicit solution of a number of boundary-value 
+problems is possible. The introduction of compressibility, however, greatly in- 
+creases the mathematical difficulties involved with the result that few boundary- 
+value problems have been solved; indeed, solution is possible only when the strain- 
+energy function is specified and probable only when the form of this function is fairly 
+simple. One way of getting round these difficulties to a certain extent is to assume 
+that the material is only slightly compressible and to regard the ratio /A as a small 
+parameter, 7 say, so that terms of the second and higher orders in 7 can be neglected. 
+Spencer (1964; see also 1970, §10) has adopted this approach. He assumed that, 
+when the strain-energy function for an incompressible material is given and the 
+solution to a particular boundary-value problem known, the introduction of a small 
+amount of compressibility can be effected by a small perturbation on the original 
+strain-energy function. Then, by assuming that the displacements, stresses, etc., 
+were correspondingly perturbed, he obtained a solution to a static boundary-value 
+problem, namely the combined extension, inflation and shear of a circular cylindrical 
+tube of slightly compressible isotropic elastic material. Following the method of 
+Spencer, Faulkner (1971) obtained a solution to a problem involving the radial 
+oscillations of a thick spherical shell of the same material. 
+The specific equations (11), when expanded to the first order in 7, also afford the 
+possibility for solution of particular boundary-value problems. Research along 
+these lines is in progress, and the results will be reported in due course. Here, we 
+merely take note of the relevant equations. To the first order in 7 we write J = 1 —7h, 
+where h, a function of the deformation, is of order unity. Equations (11) are ex- 
+panded as 
+7y = pafain—1) — ph+ulg" (1) +23 h° (19) 
+to the first order in 7, or, in terms of Cauchy stress, 
+i = (i 1) — h + (g (1) B2+ e — 1) h . (20) 
+The incompressible limit is achieved by letting 7 tend to zero while keeping 
+Ay (= p) fixed. Then the function h is no longer determined by the deformation, 
+and the quantity >, + uh takes the role of the ‘arbitrary’ hydrostatic stress. n
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+Isotropic elasticity of rubberlike solids 575 
+3. RELATION BETWEEN THEORY AND EXPERIMENT 
+A number of authors have attempted to obtain theoretical expression for the 
+compressibility data of various materials. Murnaghan (1951, pp. 71-79) used a 
+particular empirical pressure-volume relation in order to fit Bridgman’s data for 
+sodium at pressures of up to 10°kgfem—2 (10 GPa). This has the form 
+P = K(J*—1)/k, (21) 
+where K (a measure of the bulk modulus of the material) and & (x 4.0 for sodium) 
+are constants. Equation (21) is a special case of what may be regarded as an ex- 
+tension to macroscopic theory of the ‘general’ molecular attractive-repulsive force 
+law P = AJ — BJ ", where A and B are constants (see, for example, Houwink & 
+de Decker 1971, pp. 12, 13). 
+Flory (1961), in the context of thermoelasticity, proposed a free-energy function 
+of the form W = f*+f, where f is the ‘liquid-like’ contribution dependent only 
+on temperature and density (equivalent to the f(J) in this paper for isothermal 
+deformations), and f* is the contribution due to the elasticity of the molecular 
+network. He specified f* = u{$(2) — 4 In J}; because of the factor § the ground state 
+is not stress free in this theory unless a compensating term — 4z In J is included in 
+the function f (which he did not specify). 
+Treloar (1969, b), in calculating the effect of volume changes associated with the 
+simple torsion of a rubber cylinder, used, in effect, the correct form u{¢(2)—InJ} 
+of f* in conjunction with f = A(J—InJ —1). The latter term gives a contribution 
+A(J-1—1) to the pressure; this expression corresponds to k = 1 in equation (21) 
+and is linear in the density (or volume) change. 
+Blatz & Ko (1962) and Blatz (1963) have constructed constitutive laws for 
+compressible continuum and foam rubbers. These laws are based upon the neo- 
+Hookean and Mooney forms of strain-energy function arising in the incompressible 
+theory. In addition, they have used terms of the form (21) in order to fit the data 
+of Bridgman (1944) on the compressibility of rubberlike materials. The agreement 
+between these experimental results and their theory is good, and Ogden (1970b) 
+has shown that their strain-energy functions conform with certain inequalities 
+which, from a physical standpoint, one would expect to hold. Levinson & Burgess 
+(1971) have also considered these strain-energy functions in comparison with one 
+of their own construction, this involving a quadratic in the specific volume change 
+J—1. 
+In Bridgman’s experiments a cylindrical plug of material was constrained within 
+a circular cylinder and subject to pressure on its plane face. The configuration may 
+be described as one of uniaxial strain. 
+Let a, = a be the stretch ratio in the direction of compression. Then a, = a; = 1 
+and J = a. From equation (11) the corresponding principal components of Kirchhoff 
+stress are seen to be T=1y = #a l)+/\Jg',} 
+Ta=7T73 = AJy'. (22) 
+36-2
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+576 R. W. Ogden 
+If P (> 0) is the magnitude of the applied pressure (per unit area) the first of equa- 
+tions (22) gives —aP = py(a%n— 1)+ Aag'(a). (23) 
+The first term on the right-hand side of equation (23) is small by comparison with 
+the second. Thus, neglecting terms of order #/A, we may rewrite equation (23) as 
+P=—2g) (24) 
+and, by virtue of equations (22), the configuration approximates to one of all-round 
+hydrostatic pressure. Equation (24) is used here as the basis for comparison with 
+experiment. 
+It is recalled that the function F(.J) (or equivalently g(J)) may be written as a 
+linear combination of terms like (J? — 1)y (put a = f = 0 in (4)). For simplicity, 
+and in order to obtain some definite results, we consider g being composed of a single 
+such term. Since we are only considering volume reductions here it is appropriate 
+to choose — y = /, say, where @ > 0. However, it is necessary to include a term 
+corresponding to y = 0 so that g conforms with the conditions (9). We then have 
+g=BHpIJ +JF—1}. (25) 
+Ty = =T 1), (26) 
+This differs from the Murnaghan form (21), in effect, by the factor J on the left-hand 
+side. We note that the expression J(Jg')’, which arises in connexion with the defini- 
+tion of bulk modulus (see $4), has the simple, positive-definite form J—#. 
+Using (26) in (24), we obtain It follows from (25) that 
+JP = AT/ -1), (27) 
+while at sufficiently high pressures the further approximation 
+P & A0 (28) 
+can be made. Comparison of (28) and the pressure-volume data then enables us 
+to obtain a rough estimate of the values of A and f required for any given rubberlike 
+solid. 
+From a logarithmic plot of the (P, J) data it turns out that £ lies roughly between 
+9 and 11 for several rubbers of differing constitution. In fact, for a given rubber, 
+a range of different values of # may be chosen, and it is not easy to determine which 
+value is best. Correspondingly, different values of A are equally suitable. For 
+demonstration purposes and for ease of calculation we have selected f = 9.0 so 
+that equation (27) now reads 
+P = 1J10 - J-1). (29) 
+We define the non-dimensional pressure P* by P* = 9P/A. Equation (29) then gives 
+P* = J-10_J-1, (30) 
+which does not involve the constant A. The values of P* calculated according to 
+equation (30) are plotted against (1— J) 102in the accompanying figure for the range
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+Isotropic elasticity of rubberlike solids 577 
+J = 1.0 down to about J = 0.8. For comparison with the resulting curve we have 
+plotted data relating to three different rubbers with an appropriately chosen value 
+of A for each rubber. These are: (i) Koroseal, A = 2.6 x 10*kgfem=2 (2.6 GPa); 
+(ii) Goodrich D-402, A = 3.6 x 10*kgfem=2 (3.6 GPa) and (iii) rubber ‘A’, A = 5.0 
+x 10% bars. Data for (i) and (i) are taken from Bridgman’s (1944) paper; for these 
+two rubbers the pressures applied were up to 2.5 x 10*kgfem—2 (2.5 GPa). Data 
+for (iii) are taken from Table 1 of the paper by Adams & Gibson (1930), the origin 
+being adjusted here so that P = 0 corresponds to J = 1. In this case pressures 
+of up to 1.2 x 10*bars (1.2GPa) were applied and measurements taken at more 
+frequent intervals than for (i) and (ii). 
+p* > T 
+Ha 
+# 
+3 / 
+# 
+0 6 12 18 
+10%1-J) 
+Fiaune 1. Volume ratio-pressure data for the rubbers: (i) O, (ii) +, and (iii) @, compared 
+with tho curve caleulated from tho theoretical relation (30). 
+As can be seen from the figure the agreement between theory and experiment is 
+good for the considered range of pressures, and we conclude that currently available 
+compressibility data can be accounted for by a ‘simple’ function of the volume ratio. 
+4. SOME INEQUALITIES ON THE MATERIAL PARAMETERS 
+The expression ‘material parameters’ is used here to embrace both material 
+constants and variables (such as the function g) which depend upon the deformation. 
+In ((T), $6) we considered what restrictions it was reasonable to impose on the
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+578 R. W. Ogden 
+material constants e, and #,. The discussion centred on the constitutive inequality 
+of Hill (1968, 1970b) which, as far as present knowledge suggests, is in full accord 
+with the mechanical behaviour of elastic solids; it can therefore provisionally be 
+adopted as a means for reducing the class of possible constitutive laws. It was 
+found in (I) that if, for each n, /, has the same sign as the corresponding o, Hill’s 
+inequality is satisfied. In general it is not possible to find necessary and sufficient 
+conditions which involve only the constants a,, and s,,. 
+Full details of the analysis of this and other inequalities for general isotropic elastic 
+solids have been given by Hill (1970b) while Ogden (19704, b) has examined the con- 
+sequences of the inequality for some particular constitutive laws for compressible 
+isotropic elastic solids. The investigation is continued here in respect of the strain- 
+energy function (10), g being unspecified but subject to the conditions (9) and (13). 
+Let e represent the Kulerian strain-rate and 7 the Kirchhoff stress in symbolic 
+notation, each of e and 7 being a vector in a nine-dimensional vector space. Then, 
+for compressible materials, Hill’s inequality asserts that the scalar product (27/2t) e 
+is positive definite at all strains and for arbitrary non-zero strain-rates. The notation 
+9|21 is used for the rate of change on axes rigidly rotating with the local body spin. 
+The basic tools required in the analysis are given in ((I), § 6 and appendix). 
+From ((I), equation (24)) we recall that, if ¢;; denote specifically the components 
+of the Eulerian strain-rate on the principal axes of the Eulerian{ strain ellipsoid 
+(also the principal axes of Cauchy stress for isotropic elastic solids), then 
+difa; =€, (i=1,2,3). (31) 
+Also, if we suppose that, relative to the axes of the Eulerian strain ellipsoid, the 
+body spin has non-zero components w;; (¢ + j) then ((I), equation (23)) 
+@+a aî a} -0 = 6 (a; + a; when i + j). (32) 
+In (31) the superposed dot denotes the material time derivative. 
+Now suppose that #;; represent the components of the rigid-body derivative of 
+Kirchhoff stress on the axes of the Eulerian strain ellipsoid. Then, by use of equa- 
+tions (10), (31) and (32), we obtain 
+t =1 = nn @E +AJ(Jg') ey (i = 1,2,3), (33) 
+= afr—agn L. and t = —0yT;—15) = a ai (@+af)ey; (i +j), (34) i 
+in each of which the summation is over n only. The scalar product (27/24) e can 
+then be written explicitly as 
+afr—agr 
+aj—aj 1561 = Pu O @n 6+ H (@3+a3) €3+ AT(Tg') () (35) 
+In the first and second terms on the right-hand side of (35) there is summation over 
+the repeated indices ¢, n and i, j, n respectively, while in the third term summation 
++ This terminology is explained in (I); see also Hill (19704, b).
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+Isotropic elasticity of rubberlike solids 579 
+over k is implied. Each of ¢, j and k ranges over 1, 2 and 3; but n ranges from 1 to N, 
+where N is unspecified. 
+‘When the strain-rate is volume preserving ¢, = 0, and the right-hand side of 
+(35) is equal to 
+n O CrEZ + Ua +a (36) 
+The expression (36) is identical to the corresponding one for incompressible 
+materials (e, = 0), except that in (36) the product a,a,a, is not necessarily equal 
+to unity. It may be remarked that the expression (36) is positive definite if and 
+only if each of the inequalities /, a,x°r > 0 and s, (a* — y*n)/(x —y) > 0 holds for 
+all positive x and y. Moreover, it can easily be shown that these two inequalities 
+are equivalent to one another. 
+As in the incompressible case ((I), equation (26)) it is clear that sufficient con- 
+ditions for (36) to be strictly positive are 
+[y > 0 (each n; no summation). (37) 
+If there are, say, N (a,,x,) pairs occurring in the strain-energy function and we 
+order a; < oy < ... < ay, the conditions #,a, > 0 and pyay > 0 are necessary, but 
+nothing definite can be said about the sign of #,a, for 1 <n < N. In general, 
+therefore, we have to be content with sufficient conditions. It was pointed out in (I) 
+that the pairs (a,, #,,) considered there in fitting the theory to experimental data 
+do, in fact, conform with the restrictions (37). Ogden & Chadwick (1972) have shown 
+that if the conditions |a,| > 1 (each n) hold then (37) are also sufficient for the 
+existence of a solution to the problem of the axial or torsional shear of a circular 
+cylindrical tube of incompressible isotropic elastic material. 
+‘We now return to the expression (35) in order to investigate the sign of AJ(Jg')". 
+Since A is positive it is clear that the conditions (37), together with the restriction 
+(Jg")' = g'+Jg" >0, (38) 
+are sufficient for Hill’s inequality to hold. Is (38) also a necessary condition? It 
+was indicated in $2 that the restriction g” > 0 might be expected to hold for all 
+J (> 0). Since, according to (13), g’ < 0 for J < 1, it is clear that we must have 
+g" > 0 for J < 1 if (38) is to be true for such values of J. For J > 1 we have ¢’ > 0 
+from (13) so that (38) then allows the possibility of g” being negative. In the present 
+context A > / so the inequality (Z7/2t) e > 0 could be violated in certain configura- 
+tions if the reverse of (38) were to hold. We conclude that for rubberlike materials 
+the condition (38) is a necessary consequence of Hill’s inequality. It should be noted 
+that, if the reverse of (38) were allowed for J > 1, the condition g” < 0 would follow 
+by virtue of (13). From a purely mathematical viewpoint there is no reason to suppose 
+that (38) should be a necessary consequence of Hill’s inequality; for example, this 
+conclusion cannot be drawn if A and # are of the same order of magnitude, as they 
+are for many metals in the ground state.
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+580 R. W. Ogden 
+Consider a strain-rate which is a pure dilation (e;; = €y, 0;). The right-hand side 
+of (35) may then be written as 
+{Btncn(@in+agn+agn) + 30T (Jg') Y ey (39) 
+‘When the underlying strain is also a dilation, in which the three stretches have the 
+common value @, we may define the bulk modulus «(a), referred to the deformed 
+state, via the equation @x(a) = bty o0 + AT(Jg Y (40) 
+This follows the definition given by Hill (1970b, $7 (a)) for a general isotropic elastic 
+solid relative to the rigid-body derivative of Kirchhoff stress. According to Hill’s 
+inequality the conjunction of (40) and (39) then implies that x(a) > 0 for all a. 
+When a = 1 we have k(1) = A+2u, as in the classical theory. The bulk modulus 
+may be expressed in terms of density p and pressure P as p dP[dp — P. This differs 
+from the conventional definition dP/dp, though the two are equivalent in the stress- 
+free ground state. When g” > 0 and (38) holds it follows that both dP/dp and 
+pdP[dp—P are positive. If the possibility of g” being negative is admitted the 
+bulk modulus according to the classical definition will be negative in certain con- 
+figurations. However, there is no evidence at present to support such a possibility. 
+In the same fashion a shear modulus x(a) may be defined relative to a state of 
+dilatation (see Hill 19700, §7(a)) by 
+20°p(a) = nn a (u(1) = p). (41) 
+In order to create a further correspondence with the classical theory we introduce 
+the variable A(J) defined by 
+MM = (Tg) ) = ). (42) 
+Thus, in a state of dilatation, equations (40), (41) and (42) yield the connexion 
+(@) = A(a) +3u(0), (43) 
+which holds for all a. The inequalities #(a) > 0 and k(a) > 0 result directly from 
+Hill’s inequality, and we have asserted that, by virtue of the physical requirement 
+A > p, the restriction A(J) > 0 should also follow. And this must certainly be true 
+to within order u/A since, according to (43), the condition K(a) > 0 leads to A(a3)/A 
+being greater than a negative quantity of this order. 
+We now invoke a physical argument which indicates that A(J) should be strictly 
+positive. Consider a cube of material initially of unit edge but currently in a state 
+of dilation with all-round stretch a and associated Kirchhoff stress 7. Suppose a 
+(logarithmic) strain increment is applied in which only one component, €3, is non- 
+zero. The corresponding stress increment +, is, according to equation (33), 
++a = {A(a®) + 2u(0)} aPegs, (44) 
+while the increments in the lateral stresses (proportional to the load increments in 
+this case) are 1= # = A(@¥) e (45)
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+Isotropic elasticity of rubberlike solids 581 
+Suppose @ > 1; then an increase in 73 would be required to effect an increase in 
+strain ez > 0 so that A(a®)+ 2u(a) > 0. This inequality is also a consequence of 
+(@) > 0 and k(a) > 0. Physically one would expect a resulting tendency to lateral 
+contraction so that compensating increases +, > 0 and 7, > 0 are required to main- 
+tain the lateral state of strain. It follows from (45) that A(¢®) > 0 in these circum- 
+stances. Parallel arguments may be applied in situations where a < 1 so that 
+A(J) > 0 for all J. From equations (26) and (42) it follows that, for the particular 
+form of g (valid for J < 1) consideredin §3, A(J) = AJ—#+D, which is strictly positive. 
+(@) Other inequalities 
+The constitutive inequality (Zt/2t)e > 0 is one of a number of inequalities 
+examined by Hill (1970b) in respect of isotropic elastic solids. In particular he 
+considered the class of inequalities se > 0 where, in symbolic notation, s is any 
+stress-rate (referred to the current configuration) given by 
+Js = (Dt|Dt)—m(tx e+€x1), 
+m being a (real) constant, and a cross denoting the tensor inner product. Hill (1968) 
+has shown that these inequalities may be violated in certain configurations, unless 
+m = 0, for all incompressible elastic materials. For a general isotropic elastic solid 
+we have (Hill 1970b, equation (18)) 
+Jse = (“ﬂa—'z”” 8, ) anaqu{ u 2(11 1) -M(T;+T,;)} €3, (46) 
+‘where summation over i and j from 1 to 3 is implied. In respect of the strain-energy 
+function (10) the inequality se > 0 requires, among other conditions, that 
+Ua d (a3+aî) — munl(a7" + afr — 2) - AmJg' > 0. (47) 
+Now, from (13), g’ =0 according as J Z 1, and on physical grounds, we know that 
+A > p. Therefore, for a hydrostatic state of stress the inequality (47) can be violated 
+for m > 0 (< 0) by a hydrostatic tension (pressure) of sufficient magnitude. If 
+m = 0 the inequality holds by virtue of the conditions (37). 
+When m = 1 the inequality se > 0 is the strengthened form of the hypothesis 
+of Coleman & Noll (1964, equation 6.18; further details may be found in Truesdell & 
+Noll 1965, §§52, 87). Although Coleman & Noll state (1964, p. 89) that ‘the con- 
+sequences of the TI (thermostatic inequality) for finite elastic deformations seem to be 
+in accord with all experience in solids’, the above argument clearly contradicts this 
+statement and the Coleman-Noll hypothesis must finally be rejected, at least in 
+respect of rubberlike solids. 
+In order for (47) to be violated when m > 0 a state of all-round tension (or some- 
+thing near it) is required. This would seem to be difficult to achieve in practice. 
+However, we now propose an experiment in which an approximate state of all-round 
+tension could be attained.
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES 
+< SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+582 R. W. Ogden 
+Take a sample of rubberlike material in the shape of a circular disk whose thick- 
+ness is small compared with the radius. Suppose this is bonded between two circular 
+plates of a tension apparatus, the plates being of equal area to the test piece. Let 
+equal and opposite tensions 7 (per unit area) be applied normal to each plate. In 
+the region between the central parts of the two plates the configuration will 
+effectively be one of uniform uniaxial extension, there being no corresponding 
+lateral contraction except in the edge region. 
+Equations (22) are therefore applicable to this situation if we take a > 1. When 
+the tension 7 (> 0) is applied the volume will increase in the centre region by the 
+factor J = a, and g’ must be positive. The lateral stresses 7, = 73 = AJg' are also 
+positive and serve to maintain the lateral state of strain. Since 4/A is a small 
+quantity 7, # AJg’ and the state of stress approximates to all-round tension in the 
+central region. The results of such an experiment would enable us to obtain a specific 
+expression for g holding for J > 1. 
+(b) A further consequence of the inequalities 
+Consider once again the simple tension equation (15) (or (18)) relating the stretch 
+a to the density ratio J. For a homogeneous specimen under this homogeneous 
+deformation J is also the volume ratio V/V;, where ¥y and V are the initial and current 
+volumes of the specimen. Here we investigate whether the inequalities (37) and (38) 
+imply a volume expansion or contraction when the specimen is extended. Let $a 
+and 8J denote respectively an increase in the extension ratio a and the change 
+induced in J. From equation (15) we obtain 
+I + bt Tt 2 = gy, Tt 2. (48) 
+When the inequalities (37) and (38) hold equation (48) asserts that an increase 
+in the length of the test specimen is always accompanied by an increase in volume, 
+this increase being of order #/A. A similar conclusion may be drawn for pure shear 
+and equibiaxial tension. In the ground state a = J = 1 and 8J = uda/(A+ ), as in 
+the classical theory. 
+This prediction corresponds very well with the experimental evidence at stretches 
+where crystallization is not significant. Gee et al. (1950), Hewitt & Anthony (1958) 
+and Allen et al. (1963) have shown specific volume increases of the order 10-4 which 
+is of the same order as #/A. After about 400 % extension, however, the volume de- 
+creases below its initial value. This phenomenon is due to crystallization and cannot 
+therefore be accounted for in terms of the present theory, and certainly not by means 
+of equation (48) as long as the inequalities (37) and (38) hold. Most situations can 
+be approximated by a strain-energy function with a single (a,, 1) term, (a1, /1) say 
+in addition to the g term. Then the restriction #,a, > 0is an essential requirement, 
+and the inequality (38) in conjunction with this provides a pair of necessary and 
+sufficient conditions for Hill’s inequality to hold. In these circumstances (48) can 
+never predict a volume contraction.
+MATHEMATICAL, SCIENCES ‘A SOCIETY PROCEEDINGS 
+THE 
+ROYA oF MATHEMATICAL, 
+SCIENCES ‘A SOCIETY ROCEEDINGS 
+THE 
+ROYA OF Downloaded from rspa.royalsocietypublishing.org 
+Isotropic elasticity of rubberlike solids 583 
+The author expresses his gratitude to Professor P.Chadwick for the benefit of 
+many helpful discussions. This work was supported by a Research Fellowship 
+awarded by the Science Research Council. 
+REFERENCES 
+Adams, L. H. & Gibson, R. E. 1930 J. Acad. Sci. Wash. 20, 213. 
+Allen, G., Bianchi, U. & Price, C. 1963 Trans. Faraday Soc. 59, 2493. 
+Blatz, P. J. 1963 Rubb. Chem. Technol. 36, 1459. 
+Blatz, P. J. & Ko, W. L. 1962 Trans. Soc. Rheol. 6, 223. 
+Bridgman, P. W. 1944 Proc. Am. Acad. Arts. Sci. 76, 9. 
+Chadwick, P. & Haddon, E. W. 1972 J. Inst. Maths applics (in tho Pross). Coleman, B. D. & Noll, W. 1964 Archs ration. Mech. Analysis 15, 87. 
+Copeland, L. E. 1948 J. appl. Phys. 19, 445. 
+Faulkner, T. R. 1971 Int. J. Engng Sei. 9, 889. 
+Flory, P. J. 1961 Trans. Faraday Soc. 57, 829. Geo, G. 1946 Trans. Faraday Soc. 42, 585. 
+Geo, G., Storn, J. & Treloar, L. R. G. 1950 T'rans. Faraday Soc. 46, 1101. 
+Howitt, F. G. & Anthony, R. L. 1958 J. appl. Phys. 29, 1411. 
+Hill, R. 1968 J. Mech. Phys. Solids 16, 229. Hill, R. 19706 Problems in mechanics, p. 459. Novozhilov Anniversary Volume. Leningrad. 
+Hill, R. 1970b Proc. R. Soc. Lond. A 314, 457. 
+Holt, W. L. & McPherson, A. T. 1936 J. Res. Nat. Bur. Stand. 17, 657. 
+Houwink, R. & de Decker, H. K. 1971 Hlasticity, plasticity and structure of matter (3rd ed.). 
+Cambridge University Press. 
+Tevinson, M. & Burgess, I. W. 1971 Int. J. mech. Sci. 13, 563. 
+Murnaghan, F. D. 1951 Finite deformation of an clastic solid. New York: John Wiley and 
+Sons. 
+Ogden, R. W. 1970a Q. JI Mech. appl. Math. 23, 457. Ogden, R. W. 19706 Ph.D. Dissortation, University of Cambridge. 
+Ogden, R. W. 1972 Proc. R. Soc. Lond. A 326, 565. 
+Ogden, R. W. & Chadwick, P. 1972 J. Mech. Phys. Solids 20 (in the Press). 
+Ogden, R. W., Chadwick, P. & Haddon, E. W. 1972 Q. JI Mech. appl. Math. 25 (in the 
+Press). Scott, A. H. 1935 J. Res. Nat. Bur. Stand. 14, 99. 
+Spencer, A. J. M. 1964 Proc. Int. Symp. on Second-order effects in elasticity, plasticity and 
+fluid mechanics (ed. M. Reiner and D. Abir), p. 200-216. Pergamon Press. 
+Spencer, A. J. M. 1970 J. Inst. Maths applics 6, 164. 
+Treloar, L. R. G. 1969a Polymer 10, 279. 
+Treloar, L. R. G. 1969b Polymer 10, 201. Truesdell, C. A. & Noll, W. 1965 The non-linear field theories of mechanics. Hanb. Phys. 
+(ed. 8. Fliigge), vol. 1my/3. Berlin: Springer. 
+Weir, C. E. 1953 J. Res. Nat. Bur. Stand. 50, 153. 
+Wood, L. A. & Martin, G. M. 1964 J. Res. Nat. Bur. Stand. 68, 259.

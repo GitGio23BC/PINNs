@@ -1,0 +1,166 @@
+## 1. Are the kinematics and Ogden implementation correct?
+
+The kinematics is mostly standard:
+
+- \($F = I + \nabla u$\)
+- \($C = F^T F$\)
+- \($E = \frac12(C-I)$\)
+- \($J = \det(F)$\)
+
+These are implemented correctly in `equations.py`.
+
+One constitutive detail needs special attention: `get_psi` uses
+
+\[
+  $$
+\psi =
+\sum_i \mu_i\left[
+  \frac{\sum_a \lambda_a^{\alpha_i}-3}{\alpha_i}
+  -\ln J
+\right]
++
+\lambda g(J)
+ $$
+\]
+
+This is probably not the formula you intend.
+
+The common compressible Ogden model is usually either:
+
+\[
+  $$
+\psi=\sum_i\frac{\mu_i}{\alpha_i}
+(\lambda_1^{\alpha_i}+\lambda_2^{\alpha_i}+\lambda_3^{\alpha_i}-3)
++\kappa g(J)
+ $$
+\]
+
+or an isochoric model that uses isochoric stretches
+
+\[
+  $$
+\bar{\lambda}_a=J^{-1/3}\lambda_a.
+ $$
+\]
+
+Using raw stretches together with an additional \($-\ln J$\) i$s a third, different model. I would verify the desired Ogden expression from the constitutive reference used to generate the synthetic data.
+
+The principal-stretch calculation is more complex than necessary but has handling for repeated eigenvalues and nearly repeated eigenvalues. The stress computation is also mathematically reasonable: \($P=\partial\psi/\partial F$\), and \($S=F^{-1}P$\).
+
+There are several more likely sources of poor physics:
+
+- The `mus`, `alphas`, `beta`, and `lam` parameters are **not** trained by the mesh model; they come from `config.yaml` in `train.py`.
+- The network parameters named `mus` and `alfas` in `MeshGraphNet` are currently unused.
+- The synthetic dataset and the loss must use exactly the same Ogden and damping conventions.
+
+The momentum residual in `operators.py` is assembled with nodal masses and the first Piola stress. Conceptually, it is:
+
+\[
+  $$
+R=M\ddot u+C\dot u+\int B^T P\,dV-f_\mathrm{body}-f_\mathrm{external}.
+ $$
+\]
+
+That is the correct weak residual form, provided that the sign and units of `F_ext`, the boundary traction, and the body force are consistent.
+
+## 2. Testing on the training dataset
+
+Testing on the already-seen dataset is useful as a debugging baseline, but it does not measure generalization.
+
+You are also doing a **rollout** in `test.py`: each prediction is fed back through the next graph using predicted displacement, velocity, and acceleration. That can diverge even if the model predicts every individual time step accurately.
+
+So separate these diagnoses:
+
+1. **Single-step seen-data error:** implementation, optimization, scaling, or constitutive issue.
+2. **Rollout seen-data error:** state-update or accumulated-error issue.
+3. **Seen-time-step, unseen-load error:** physical-load generalization issue.
+4. **Unseen mesh or parameter set:** true generalization issue.
+
+I would add a held-out traction amplitude or held-out time trajectory. Do not randomly split individual time steps, because temporally adjacent steps are strongly correlated.
+
+## 3. Latent size and network depth
+
+Matching the latent dimension to the number of nodes is not expected to create a useful one-to-one correspondence.
+
+The latent dimension is the feature size **at each node**, for example 128 features per node. It does not encode one component or one physical dimension per node.
+
+A more principled interpretation is:
+
+- `latent_dim`: capacity of each node and edge representation.
+- `num_layers`: receptive-field size and number of message-passing iterations.
+- `hidden_dim`: capacity of the edge and node MLPs.
+
+Your current configuration uses 4 latent features, 4 hidden features, and 4 processor blocks. With 216 nodes in a 5x5x5 mesh, that is likely underparameterized. However, the best values should come from a validation experiment rather than from the mesh size.
+
+For a first sweep, for example:
+
+- `latent_dim = 32, 64, 128`
+- `hidden_dim = 64, 128, 256`
+- `num_layers = 4, 8, 12, 15`
+
+Compare validation rollout error, not only final training loss.
+
+Also, `MeshGraphNet` already uses residual message-passing updates, which is useful for stability.
+
+## 4. Autoregressive inputs
+
+Your implementation already uses the previous state in an appropriate form:
+
+- previous predicted displacement,
+- previous velocity,
+- previous acceleration,
+- deformed world position,
+- current boundary traction,
+- node boundary-type features.
+
+For a first-order rollout, this is enough information to recompute the next state. Storing the entire previous graph is unnecessary if the relevant graph state can be reconstructed.
+
+A previous graph would mostly help if you need:
+
+- more than one or two historical time derivatives,
+- a history of previous boundary loads,
+- hidden dynamics that are not represented by displacement alone.
+
+If rollout instability is a concern, test a small history of displacement and velocity instead of the complete graph:
+
+\[
+  $$
+X_t \leftarrow [u_t,u_{t-1},\dot u_t,\dot u_{t-1}]
+ $$
+\]
+
+plus the current traction and geometry. Also consider predicting displacement increments initially instead of absolute displacement. Relative increments often improve rollout stability.
+
+One important issue is that the current rollout uses **the model prediction as the next state** only. This is fully autoregressive. For mixed teacher forcing, you could occasionally feed ground-truth state during training, but that can make evaluation and rollout diverge.
+
+## 5. Attention or transformers
+
+Standard MeshGraphNet does not need transformer-style global attention. It is already a message-passing neural network built from MLPs:
+
+- edge MLP,
+- node MLP,
+- residual updates,
+- neighborhood aggregation.
+
+Attention could replace uniform edge aggregation with learned edge weights, while retaining the graph structure.
+
+It may help if:
+
+- interactions are highly nonlocal,
+- the traction propagates over long distances,
+- 4–8 processor blocks are insufficient to propagate boundary information.
+
+But global attention is usually expensive:
+
+- local GNN aggregation: approximately \($O(E)$\)
+- global self-attention: approximately \($O(N^2)$\)
+
+For a fixed 216-node mesh this is modest, but for larger meshes it becomes expensive quickly. Global attention should not be the first architecture change. First fix constitutive consistency, loss scaling, and temporal rollout. Then try edge attention or 8–12 processor blocks before using a global transformer.
+
+The most important immediate checks are therefore:
+
+1. Verify the exact Ogden energy formula.
+2. Verify the sign and units of the synthetic external force and FEM stress.
+3. Split into training and held-out load trajectories.
+4. Increase the latent width from 4 to 32–128.
+5. Compare absolute-displacement rollout with incremental-displacement rollout.

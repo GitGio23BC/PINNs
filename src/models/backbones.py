@@ -18,7 +18,7 @@ class MLP(nn.Module):
         self.input_layer = nn.Linear(in_dim, hidden_dim)
 
         self.hidden_layers = nn.ModuleList(
-            [nn.Linear(hidden_dim, hidden_dim) for _ in range(hidden_layers)]
+            [nn.Linear(hidden_dim, hidden_dim) for _ in range(hidden_layers-1)]
         )
 
         layers = [nn.Linear(hidden_dim, out_dim)]
@@ -37,14 +37,3 @@ class MLP(nn.Module):
         x = self.output_layer(x)
         return x
 
-
-ACTIVATION_REGISTRY: dict[str, type[nn.Module]] = {
-    "tanh": nn.Tanh,
-    "silu": nn.SiLU,
-    "gelu": nn.GELU,
-    "relu": nn.ReLU,
-}
-
-BACKBONE_REGISTRY = {
-    "MLP": MLP,
-}

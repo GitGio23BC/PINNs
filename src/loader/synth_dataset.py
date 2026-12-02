@@ -3,28 +3,8 @@ from pathlib import Path
 import torch
 
 from ..geometry import Mesh, create_mesh_3D
-from ..physics import Kinematics, Ogden
+from ..physics import Kinematics, Ogden, compute_nodal_masses, rayleigh_coefficients
 from ..utils import stencil_grad, tetrahedral_shape_gradients
-
-
-def compute_lumped_mass_matrix(mesh: Mesh, rho: float, dim: int = 3) -> torch.Tensor:
-
-    nodal_masses = torch.zeros(
-        mesh.n_nodes,
-        dtype=mesh.nodes.dtype,
-        device=mesh.nodes.device,
-    )
-
-    Ve = mesh.elements_volume
-    element_masses = rho * Ve
-
-    mass_per_corner = element_masses / 4.0
-
-    for i in range(4):
-        nodal_masses.scatter_add_(0, mesh.elements[:, i], mass_per_corner)
-
-    M = nodal_masses.repeat_interleave(dim)
-    return torch.diag(M)
 
 
 def compute_external_force(
@@ -33,55 +13,46 @@ def compute_external_force(
     mesh: Mesh,
     sigma_max: float,
     trac_type: str,
-    t0: float = 0.0
+    t0: float = 0.0,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     dtype = mesh.nodes.dtype
     device = mesh.nodes.device
-    F_ext = torch.zeros(mesh.n_dofs, dtype=dtype, device=device)
 
     # Magnitude (N/m)
     time_value = t_n.to(device=device, dtype=dtype)
     tau = time_value - t0
+    traction = torch.tensor([sigma_max, 0, 0], dtype=dtype, device=device)
     if trac_type == "const":
-        traction = torch.tensor([sigma_max, 0, 0], dtype=dtype, device=device).to(
+        traction *= 1.0
+    elif trac_type == "step_down":
+        traction *= (time_value < T / 2).to(dtype=dtype, device=device)
+    elif trac_type == "impulse":
+        impulse_duration = T / 2
+        traction *= (torch.abs(time_value - T / 2) < impulse_duration / 2).to(
             dtype=dtype, device=device
         )
-    elif trac_type == "step":
-        traction = (
-            torch.tensor([sigma_max, 0, 0], dtype=dtype, device=device)
-            * (time_value < T / 2)
-        ).to(dtype=dtype, device=device)
-    elif trac_type == "impulse":
-        impulse_duration = T / 10
-        traction = (
-            torch.tensor([sigma_max, 0, 0], dtype=dtype, device=device)
-            * (torch.abs(time_value - T / 2) < impulse_duration / 2)
-        ).to(dtype=dtype, device=device)
     elif trac_type == "ramp":
-        traction = (
-            torch.tensor([sigma_max, 0, 0], dtype=dtype, device=device) * time_value / T
-        ).to(dtype=dtype, device=device)
+        traction *= (time_value / T).to(dtype=dtype, device=device)
     elif trac_type == "half_sin":
-        traction = (
-            torch.tensor([sigma_max, 0, 0], dtype=dtype, device=device)
-            * torch.sin(torch.pi * time_value / T)
-        ).to(dtype=dtype, device=device)
+        traction *= (torch.sin(torch.pi * time_value / T)).to(
+            dtype=dtype, device=device
+        )
+    elif trac_type == "half_sin_neg":
+        traction *= (-torch.sin(torch.pi * time_value / T)).to(
+            dtype=dtype, device=device
+        )
     elif trac_type == "sin":
-        traction = (
-            torch.tensor([sigma_max, 0, 0], dtype=dtype, device=device)
-            * torch.sin(2 * torch.pi * time_value / T)
-        ).to(dtype=dtype, device=device)
-    elif trac_type == "delayed_step":
+        traction *= (torch.sin(2 * torch.pi * time_value / T)).to(
+            dtype=dtype, device=device
+        )
+    elif trac_type == "step_up":
         delay = T / 4
-        traction = (
-            torch.tensor([sigma_max, 0, 0], dtype=dtype, device=device)
-            * (tau >= delay)
-        ).to(dtype=dtype, device=device)
+        traction *= (tau >= delay).to(dtype=dtype, device=device)
     else:
         traction = torch.tensor([0, 0, 0], dtype=dtype, device=device)
 
-    right_face_nodes = mesh.get_boundary_faces("right")
-    right_face_areas = mesh.get_boundary_areas("right")
+    right_face_nodes = mesh.get_boundary(mesh.boundary_faces, "right")
+    right_face_areas = mesh.get_boundary(mesh.boundary_areas, "right")
 
     face_nodal_forces = (
         right_face_areas.unsqueeze(1) * traction.unsqueeze(0) / 3.0
@@ -98,10 +69,9 @@ def generate_inertial_dataset(
     cfg: dict,
     device: str | torch.device = "cpu",
     dtype: torch.dtype = torch.float64,
-    trac_type: str = "const",
+    trac_type: str | None = None,
     verbose: bool = True,
 ) -> dict[str, torch.Tensor]:
-
     data_dir = Path(cfg["data"]["data_dir"])
     dataset_name = str(cfg["data"]["dataset_name"])
     save_file = data_dir / dataset_name
@@ -137,6 +107,8 @@ def generate_inertial_dataset(
     # Physics Constants
     phys_cfg = cfg["physics"]
     sigma_max = float(phys_cfg["sigma_max"])
+    if trac_type is None:
+        trac_type = str(cfg["data"].get("traction_type", "const"))
 
     # Odgen coefficient
     tissue = phys_cfg["tissue"]
@@ -147,8 +119,9 @@ def generate_inertial_dataset(
     # Volumetric parameters
     lambda_ogden = float(phys_cfg["lam"])
     beta_ogden = float(phys_cfg["beta"])
-    rho = float(phys_cfg["rho_0"])
-    M = compute_lumped_mass_matrix(mesh, rho)
+    rho = torch.tensor(float(phys_cfg["rho_0"]), dtype=dtype, device=device)
+    nodal_masses = compute_nodal_masses(mesh, rho).squeeze(-1)
+    M = torch.diag(nodal_masses.repeat_interleave(3))
 
     # Newmark parameters (https://en.wikipedia.org/wiki/Newmark-beta_method)
     ###################### TO UNDERSTAND IF AVERAGE ACCELARATION IS GOOD
@@ -160,10 +133,11 @@ def generate_inertial_dataset(
     ################### TO SEARCH
     # https://mechcodex.com/reference/damping-ratios-typical
     ζ = float(phys_cfg["zeta"])
-    ω_min, ω_max = [2.0 * torch.pi * float(f) for f in phys_cfg["f"]]
     ##################
-    alpha_rayleigh = 2.0 * ζ * (ω_max + ω_min)
-    beta_rayleigh = 2.0 * ζ * (ω_max * ω_min) / (ω_max + ω_min)
+    alpha_rayleigh, beta_rayleigh = rayleigh_coefficients(
+        ζ,
+        [float(frequency) for frequency in phys_cfg["f"]],
+    )
 
     # FEM values initialisation
     u = torch.zeros(
@@ -172,7 +146,7 @@ def generate_inertial_dataset(
         device=device,
     )
 
-    dN_dX, volumes = tetrahedral_shape_gradients(mesh.nodes, mesh.elements)
+    dN_dX = tetrahedral_shape_gradients(mesh.nodes, mesh.elements)
     dt = (t_final - t0) / (n_steps - 1)
 
     # Newmark coefficients
@@ -220,11 +194,15 @@ def generate_inertial_dataset(
     )
     trac_traj = torch.zeros((n_steps, 3), dtype=dtype, device=device)
 
+    # Initialisation
+    u_prev = torch.zeros(mesh.n_dofs, dtype=dtype, device=device)
+    u_t_prev = torch.zeros(mesh.n_dofs, dtype=dtype, device=device)
+    u_tt_prev = torch.zeros(mesh.n_dofs, dtype=dtype, device=device)
+
     # Tolerances
     tol_r_rel = 1e-3
     tol_r_abs = 1e-8
 
-    nr_iter = 0
     max_iters = 100
 
     # FEM
@@ -245,7 +223,7 @@ def generate_inertial_dataset(
             print(
                 f"WARNING: Inverted element detected! Min det(F): {kin.J.min().item():.4e}"
             )
-        return torch.sum(psi * volumes)
+        return torch.sum(psi * mesh.elements_volume)
 
     for n in range(n_steps):  # Newton-Raphson loop
         t_n = t_eval[n]
@@ -269,10 +247,7 @@ def generate_inertial_dataset(
             print(header)
             print(separator)
 
-        # Take previous step values (note, if n=0 then it will take the last time step, but it is all zeros so all it's fine, do not worry guys, all will work, I hope)
-        u_prev = u_traj[n - 1].reshape(-1).to(device)
-        u_t_prev = u_t_traj[n - 1].reshape(-1).to(device)
-        u_tt_prev = u_tt_traj[n - 1].reshape(-1).to(device)
+        # Take previous step values 
 
         nr_iter = 0
         norm_R0 = 0.0
@@ -394,37 +369,24 @@ def generate_inertial_dataset(
         grad_u_traj[n] = stencil_grad(u.view(-1, 3), mesh.elements, dN_dX)
         trac_traj[n] = trac_ext
 
-    # u_t_traj_n = (u_t_traj - u_t_traj.min()) / (u_t_traj.max() - u_t_traj.min())
-    # u_tt_traj_n = (u_tt_traj - u_tt_traj.min()) / (u_tt_traj.max() - u_tt_traj.min())
-    # psi_traj_n = (psi_traj - psi_traj.min()) / (psi_traj.max() - psi_traj.min())
-    # trac_traj_n = (trac_traj - trac_traj.min()) / (trac_traj.max() - trac_traj.min())
+        u_prev = u.detach().clone()
+        u_t_prev = current_u_t.detach().clone()
+        u_tt_prev = current_u_tt.detach().clone()
 
     dataset = {
-        "time": t_eval.float().to(device),
-        "nodes": mesh.nodes.to(device),
+        "time": t_eval.float(),
+        "nodes": mesh.nodes,
         ###
-        "elements": mesh.elements.to(device),
-        "edges": mesh.edges.to(device),
-        "boundary_nodes": {
-            direction: face_node.to(device)
-            for direction, face_node in mesh.boundary_nodes.items()
-        },
-        "left_nodes": mesh.boundary_nodes["left"].to(device),
-        "right_nodes": mesh.boundary_nodes["right"].to(device),
-        "bottom_nodes": mesh.boundary_nodes["bottom"].to(device),
-        "top_nodes": mesh.boundary_nodes["top"].to(device),
-        "back_nodes": mesh.boundary_nodes["back"].to(device),
-        "front_nodes": mesh.boundary_nodes["front"].to(device),
-        "grad_u": grad_u_traj.to(device),
+        "grad_u": grad_u_traj,
         ###
-        "u_t": u_t_traj.to(device),
-        "u_tt": u_tt_traj.to(device),
+        "u_t": u_t_traj,
+        "u_tt": u_tt_traj,
         ###
-        "u_fixed": u_fixed.to(device),
+        "u_fixed": u_fixed,
         ###
-        "u": u_traj.to(device),
-        "psi": psi_traj.to(device),
-        "trac_ext": trac_traj.to(device),
+        "u": u_traj,
+        "psi": psi_traj,
+        "trac_ext": trac_traj,
     }
     torch.save(dataset, save_file)
     return dataset

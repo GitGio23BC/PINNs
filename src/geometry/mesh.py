@@ -1,34 +1,10 @@
 from dataclasses import dataclass
 
-import matplotlib.pyplot as plt
 import torch
 
 
 @dataclass
 class Mesh:
-    """
-    Represents a 2D triangular mesh.
-
-    Attributes
-    ----------
-    nodes : np.narray
-        Coordinates of mesh nodes.
-        Shape: (N, 2)
-
-    elements : np.narray
-        Triangular elements.
-        Each row contains the indices of the three nodes
-        belonging to a triangle.
-        Shape: (T, 3)
-
-    edges : np.narray
-        Unique edges connecting neighboring mesh nodes.
-        Shape: (E, 2)
-
-    boundary_nodes : np.narray
-        Indices of nodes belonging to the boundary.
-    """
-
     nodes: torch.Tensor
     elements: torch.Tensor
     elements_volume: torch.Tensor
@@ -60,69 +36,34 @@ class Mesh:
     def n_dofs(self) -> int:
         return 3 * self.nodes.shape[0]
 
-    def get_boundary_nodes(
-        self, direction: list[str] | str | None = None
+    def get_boundary(
+        self,
+        boundary: dict[str, torch.Tensor],
+        direction: list[str] | str | None = None,
     ) -> torch.Tensor:
         if direction is None:
-            return torch.cat(list(self.boundary_nodes.values()), dim=0)
-        if isinstance(direction, list):
-            return torch.cat(
-                [self.boundary_nodes[d] for d in direction],
-                dim=0,
-            )
-        return self.boundary_nodes[direction]
-
-    def get_boundary_elements(
-        self, direction: list[str] | str | None = None
-    ) -> torch.Tensor:
-        if direction is None:
-            return torch.cat(list(self.boundary_elements.values()), dim=0)
-        if isinstance(direction, list):
-            return torch.cat(
-                [self.boundary_elements[d] for d in direction],
-                dim=0,
-            )
-        return self.boundary_elements[direction]
-
-    def get_boundary_faces(
-        self, direction: list[str] | str | None = None
-    ) -> torch.Tensor:
-        if direction is None:
-            return torch.cat(list(self.boundary_faces.values()), dim=0)
-        if isinstance(direction, list):
-            return torch.cat(
-                [self.boundary_faces[d] for d in direction],
-                dim=0,
-            )
-        return self.boundary_faces[direction]
-
-    def get_boundary_areas(
-        self, direction: list[str] | str | None = None
-    ) -> torch.Tensor:
-        if direction is None:
-            return torch.cat(list(self.boundary_areas.values()), dim=0)
-        if isinstance(direction, list):
-            return torch.cat(
-                [self.boundary_areas[d] for d in direction],
-                dim=0,
-            )
-        return self.boundary_areas[direction]
+            result = torch.cat(list(boundary.values()), dim=0)
+        elif isinstance(direction, list):
+            result = torch.cat([boundary[d] for d in direction], dim=0)
+        else:
+            return boundary[direction]
+        return result
 
     def get_boundary_nodal_areas(
         self, direction: list[str] | str | None = None
     ) -> torch.Tensor:
-        right_faces = self.get_boundary_faces(direction)
-        right_areas = self.get_boundary_areas(direction)
+        faces = self.get_boundary(self.boundary_faces, direction)
+        areas = self.get_boundary(self.boundary_areas, direction)
 
         nodal_areas = torch.zeros(
             self.n_nodes,
-            dtype=right_areas.dtype,
-            device=right_areas.device,
+            dtype=areas.dtype,
+            device=areas.device,
         )
         nodal_areas.index_add_(
             0,
-            right_faces.reshape(-1),
-            (right_areas / 3.0).repeat_interleave(3),
+            faces.reshape(-1),
+            (areas / 3.0).repeat_interleave(3),
         )
         return nodal_areas
 
@@ -134,37 +75,10 @@ def create_mesh_3D(
     nx: int = 3,
     ny: int = 3,
     nz: int = 3,
+    tol: float = 1e-6,
     device: torch.device | str = "cpu",
     dtype: torch.dtype = torch.float32,
-):
-    """
-    Create a regular 3D tetrahedral mesh.
-
-    Parameters
-    ----------
-    width : float
-        Width of the domain.
-
-    height : float
-        Height of the domain.
-
-    depth : float
-        Depth of the domain.
-
-    nx : int
-        Number of subdivisions along the x direction.
-
-    ny : int
-        Number of subdivisions along the y direction.
-
-    nz : int
-        Number of subdivisions along the z direction.
-
-    Returns
-    -------
-    Mesh
-        Generated tetrahedral mesh.
-    """
+) -> Mesh:
 
     x = torch.linspace(0.0, width, nx + 1, dtype=dtype, device=device)
     y = torch.linspace(0.0, height, ny + 1, dtype=dtype, device=device)
@@ -198,7 +112,7 @@ def create_mesh_3D(
             )
         ],
         dim=0,
-    ).to(device=device)
+    )
 
     all_edges = torch.cat(
         [
@@ -210,13 +124,11 @@ def create_mesh_3D(
             elements[:, [2, 3]],
         ],
         dim=0,
-    ).to(device=device)
+    )
 
     all_edges, _ = torch.sort(all_edges, dim=1)
     edges = torch.unique(all_edges, dim=0)
-    edges = edges.to(device=device)
 
-    tol = 1e-12
     left_mask = nodes[:, 0] <= tol
     right_mask = nodes[:, 0] >= width - tol
     bottom_mask = nodes[:, 1] <= tol
@@ -328,4 +240,3 @@ def create_mesh_3D(
         height=height,
         depth=depth,
     )
-

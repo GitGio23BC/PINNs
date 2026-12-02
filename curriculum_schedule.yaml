@@ -1,0 +1,55 @@
+# Each epoch samples one eligible trajectory uniformly.
+# Windows are prefixes from that trajectory's own initial state.
+datasets:
+  ramp:
+    name: "F_curriculum_ramp_3D.pt"
+    traction_type: "ramp"
+  half_sin:
+    name: "F_curriculum_half_sin_3D.pt"
+    traction_type: "half_sin"
+  impulse:
+    name: "F_curriculum_impulse_3D.pt"
+    traction_type: "impulse"
+
+stages:
+  - end_epoch: 1000
+    window_steps:
+      ramp: 25
+  - end_epoch: 2000
+    window_steps:
+      ramp: 50
+  - end_epoch: 3000
+    window_steps:
+      ramp: 100
+  - end_epoch: 4500
+    window_steps:
+      ramp: 100
+      half_sin: 25
+  - end_epoch: 5000
+    window_steps:
+      ramp: 100
+      half_sin: 50
+  - end_epoch: 6000
+    window_steps:
+      ramp: 100
+      half_sin: 100
+  - end_epoch: 7000
+    window_steps:
+      ramp: 100
+      half_sin: 100
+      impulse: 25
+  - end_epoch: 8000
+    window_steps:
+      ramp: 100
+      half_sin: 100
+      impulse: 50
+  - end_epoch: 10000
+    window_steps:
+      ramp: 100
+      half_sin: 100
+      impulse: 100
+  - end_epoch: 20000
+    window_steps:
+      ramp: 100
+      half_sin: 100
+      impulse: 100
